@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panther X | Home</title>
+
+<link rel="icon" type="image/png" href="./resources/Logo2.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html, body{
+height:100%;
+scroll-behavior:smooth;
+}
+
+body{
+background:radial-gradient(circle at top, rgb(28,28,35), rgb(10,10,10));
+font-family:'Roboto Mono', monospace;
+overflow-x:hidden;
+color:white;
+}
+
+.background-glow{
+position:absolute;
+width:700px;
+height:700px;
+background:rgba(168,91,255,0.12);
+filter:blur(120px);
+border-radius:50%;
+top:-250px;
+right:-150px;
+animation:pulse 6s ease-in-out infinite;
+}
+
+.grid{
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:40px 40px;
+mask-image:linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+pointer-events:none;
+}
+
+.wrapper{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:clamp(20px,5vw,60px);
+position:relative;
+z-index:2;
+gap:18px;
+}
+
+.panther-image{
+width:140px;
+animation:slide 1.2s ease-in-out;
+filter:
+drop-shadow(0px 0px 25px rgba(168,91,255,0.45))
+drop-shadow(0px 0px 80px rgba(168,91,255,0.15));
+transition:0.4s ease;
+}
+
+.panther-image:hover{
+transform:scale(1.05) rotate(-3deg);
+}
+
+h1{
+font-size:clamp(28px,6vw,90px);
+font-weight:700;
+line-height:1.05;
+max-width:900px;
+}
+
+.highlight-color{
+color:rgb(168,91,255);
+}
+
+.subtitle{
+font-size:clamp(13px,2vw,18px);
+color:rgb(120,120,120);
+max-width:700px;
+line-height:1.8;
+opacity:0;
+animation:fadeIn 2s ease forwards;
+animation-delay:0.4s;
+}
+
+.button-row{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:10px;
+opacity:0;
+animation:fadeIn 2s ease forwards;
+animation-delay:0.7s;
+}
+
+.main-button{
+padding:14px 30px;
+border-radius:14px;
+border:none;
+font-family:'Roboto Mono', monospace;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s ease;
+}
+
+.download-btn{
+background:rgb(168,91,255);
+color:white;
+box-shadow:0px 0px 35px rgba(168,91,255,0.35);
+}
+
+.download-btn:hover{
+transform:translateY(-4px);
+box-shadow:0px 0px 60px rgba(168,91,255,0.7);
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+color:white;
+backdrop-filter:blur(10px);
+}
+
+.secondary-btn:hover{
+background:rgba(255,255,255,0.09);
+transform:translateY(-4px);
+}
+
+.scroll-indicator{
+position:absolute;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+align-items:center;
+gap:14px;
+color:rgb(130,130,130);
+font-size:13px;
+letter-spacing:2px;
+text-transform:uppercase;
+animation:bounce 2s infinite;
+cursor:pointer;
+}
+
+.scroll-line{
+width:70px;
+height:1px;
+background:rgba(255,255,255,0.2);
+}
+
+.learn-section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:clamp(40px,8vw,100px);
+gap:20px;
+position:relative;
+z-index:2;
+}
+
+.learn-title{
+font-size:clamp(28px,5vw,70px);
+font-weight:700;
+}
+
+.learn-description{
+max-width:850px;
+color:rgb(140,140,140);
+line-height:2;
+font-size:17px;
+}
+
+.feature-grid{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+width:100%;
+max-width:1100px;
+}
+
+.feature-card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:24px;
+padding:30px;
+backdrop-filter:blur(12px);
+transition:0.35s ease;
+position:relative;
+overflow:hidden;
+text-align:left;
+}
+
+.feature-card::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg, rgba(168,91,255,0.12), transparent);
+opacity:0;
+transition:0.35s ease;
+}
+
+.feature-card:hover::before{
+opacity:1;
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+border-color:rgba(168,91,255,0.35);
+box-shadow:0px 0px 50px rgba(168,91,255,0.12);
+}
+
+.feature-title{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.feature-text{
+color:rgb(140,140,140);
+line-height:1.7;
+}
+
+.wrapper{
+width:100%;
+max-width:100vw;
+}
+
+@keyframes slide{
+0%{opacity:0;transform:translateX(200px) scale(0.7);}
+100%{opacity:1;transform:translateX(0) scale(1);}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse{
+0%{transform:scale(1);opacity:0.7;}
+50%{transform:scale(1.1);opacity:1;}
+100%{transform:scale(1);opacity:0.7;}
+}
+
+@keyframes bounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(8px);}
+100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="grid"></div>
+
+<div class="wrapper">
+
+<img class="panther-image" src="./resources/Logo1.png">
+
+<h1 id="typing-text"></h1>
+
+<p class="subtitle">
+Modern Roblox execution technology engineered for speed, stability, and a premium user experience.
+</p>
+
+<div class="button-row">
+<button id="downloadbtn" class="main-button download-btn">Download</button>
+<button id="learnmore" class="main-button secondary-btn">Learn More</button>
+</div>
+
+<div id="scrollToLearn" class="scroll-indicator">
+<div class="scroll-line"></div>
+Scroll
+</div>
+
+</div>
+
+<section id="learn-section" class="learn-section">
+
+<h2 class="learn-title">Built for the next generation.</h2>
+
+<p class="learn-description">
+Panther X combines performance-focused execution with a modern desktop-grade interface designed to feel responsive, immersive, and powerful.
+</p>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<div class="feature-title">High Performance</div>
+<div class="feature-text">Fast injection and low-latency execution system.</div>
+</div>
+
+<div class="feature-card">
+<div class="feature-title">Modern Interface</div>
+<div class="feature-text">Clean UI with lightweight script editor.</div>
+</div>
+
+<div class="feature-card">
+<div class="feature-title">Endless Games</div>
+<div class="feature-text">Provides a vast amount of game selection in the script hub.</div>
+</div>
+
+</div>
+
+</section>
+
+<script src="https://unpkg.com/lenis@1.3.16/dist/lenis.min.js"></script>
+
+<script>
+const lenis=new Lenis({duration:1.2,smoothWheel:true,smoothTouch:false});
+
+function raf(time){
+lenis.raf(time);
+requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+const section=document.getElementById("learn-section");
+const learnBtn=document.getElementById("learnmore");
+const scrollBtn=document.getElementById("scrollToLearn");
+const downloadBtn=document.getElementById("downloadbtn");
+
+downloadBtn.addEventListener("click",()=>window.open("./download"));
+
+function scroll(){
+lenis.scrollTo(section,{duration:1.4,easing:t=>1-Math.pow(1-t,3)});
+}
+
+learnBtn.addEventListener("click",scroll);
+scrollBtn.addEventListener("click",scroll);
+
+document.addEventListener("DOMContentLoaded",()=>{
+const el=document.getElementById("typing-text");
+const text="Taking script execution";
+const highlight="<span class='highlight-color'>&nbsp;seriously</span>.";
+let i=0;
+
+function type(){
+if(i<text.length){
+el.innerHTML+=text[i++];
+setTimeout(type,60);
+}else el.innerHTML+=highlight;
+}
+
+type();
+});
+</script>
+
+</body>
+</html>
